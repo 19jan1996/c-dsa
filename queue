@@ -1,0 +1,86 @@
+#include <iostream>
+using namespace std;
+struct node {
+    int data;
+    node* next;
+
+    node(int val): data(val),next(nullptr){}
+};
+
+class Queue{
+private:
+   node *front;
+   node *rear;
+
+public :
+    Queue() : front(nullptr), rear(nullptr) {}
+    
+    ~Queue(){
+        while(front != nullptr)
+            dequeue();
+    }
+
+    void enqueue(int value)
+    {
+        node *newNode = new node(value);
+        if(rear == nullptr)
+        {
+            front = rear = newNode;
+            cout << value << "enqueued"<< endl;
+            return;
+        }
+
+        rear->next = newNode;
+        rear = newNode;
+        cout << value << "enqueued"<< endl;
+    }
+
+    void dequeue()
+    {
+        if(front == nullptr)
+        {return;}
+        node *temp = front;
+        front = front->next;
+        
+        if(front == nullptr)
+        {
+            rear = nullptr;
+        }
+       delete temp;
+    }
+
+    int peek()
+    {
+        if(front == nullptr)
+        {return -1;}
+        
+        return  front->data;
+        cout << endl;
+    }
+
+    void display(){
+    node *temp = front;
+    cout << "display elements" << endl;
+    while(temp != nullptr)
+    {
+        cout << temp->data <<" ";
+        temp = temp->next;
+    }
+
+}
+};
+
+int main() {
+
+    Queue q;
+
+    q.enqueue(10);
+    q.enqueue(20);
+    q.enqueue(30);
+    q.display();
+    q.peek();
+    q.dequeue();
+    q.dequeue();
+    q.dequeue();
+    return 0;
+}
